@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orari Mësimor Inteligjent 2025–2026</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: rgba(255, 255, 255, 0.9);
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --border: #dbe3f0;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #f59e0b;
+      --shadow: 0 12px 35px rgba(37, 99, 235, 0.12);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(37,99,235,0.12), transparent 30%),
+        radial-gradient(circle at top right, rgba(14,165,233,0.14), transparent 28%),
+        linear-gradient(180deg, #eef5ff 0%, #f6f8fc 100%);
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 45%, #0ea5e9 100%);
+      color: white;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 30px 28px;
+      margin-bottom: 22px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 260px;
+      height: 260px;
+      top: -90px;
+      right: -70px;
+    }
+
+    .hero::after {
+      width: 180px;
+      height: 180px;
+      bottom: -70px;
+      left: -50px;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      opacity: 0.95;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+
+    .hero-stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 18px;
+      padding: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat .num {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .stat .label {
+      font-size: 13px;
+      opacity: 0.95;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(219, 227, 240, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 252, 255, 0.92);
+      font-weight: bold;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      background: white;
+      color: var(--text);
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #eef2ff; color: var(--primary-dark); border: 1px solid #c7d2fe; }
+    .btn-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-warning { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+
+    .status {
+      margin-top: 12px;
+      min-height: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--success);
+    }
+
+    .preview-box {
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+    }
+
+    .feature-box h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .feature-box p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: white;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      min-width: 960px;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: white;
+    }
+
+    th, td {
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px;
+      text-align: center;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--primary);
+      color: white;
+    }
+
+    table tr th:first-child,
+    table tr td:first-child {
+      border-left: 1px solid var(--border);
+    }
+
+    table thead tr:first-child th {
+      border-top: 1px solid var(--border);
+    }
+
+    td.ora-col {
+      font-weight: bold;
+      background: #f8fafc;
+      min-width: 68px;
+    }
+
+    td.interval-col {
+      min-width: 120px;
+      background: #f8fbff;
+      color: #334155;
+      font-weight: bold;
+    }
+
+    td.break-cell {
+      background: linear-gradient(90deg, #fff7ed 0%, #fffbeb 100%);
+      color: #9a3412;
+      font-weight: bold;
+      letter-spacing: 0.2px;
+    }
+
+    .table-input {
+      border: 1px solid transparent;
+      padding: 10px;
+      border-radius: 12px;
+      text-align: center;
+      min-width: 135px;
+      transition: 0.2s ease;
+      font-weight: bold;
+    }
+
+    .table-input:hover {
+      border-color: #cbd5e1;
+      background: #f8fbff;
+    }
+
+    .results {
+      min-height: 70px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .result-item {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fbfdff;
+      line-height: 1.5;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .mini-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: white;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .presentation-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(14,165,233,0.08));
+      border: 1px dashed rgba(37,99,235,0.3);
+    }
+
+    .presentation-box h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .presentation-box p {
+      margin: 0;
+      color: #334155;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .mood-panel, .focus-panel, .voice-panel {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 18px;
+    }
+
+    .mood-panel {
+      background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(59,130,246,0.08));
+      border: 1px solid rgba(16,185,129,0.18);
+    }
+
+    .mood-title, .focus-title, .voice-title {
+      font-size: 17px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .mood-subtitle, .focus-text, .voice-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .mood-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mood-btn {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--text);
+    }
+
+    .mood-btn:hover,
+    .mood-btn.active {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37,99,235,0.12);
+      background: #f8fbff;
+    }
+
+    .mood-emoji {
+      display: block;
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .mood-response {
+      display: grid;
+      gap: 10px;
+    }
+
+    .focus-panel {
+      background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(16,185,129,0.08));
+      border: 1px solid rgba(59,130,246,0.2);
+    }
+
+    .focus-timer {
+      font-size: 32px;
+      font-weight: bold;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .voice-panel {
+      background: linear-gradient(135deg, rgba(168,85,247,0.08), rgba(59,130,246,0.08));
+      border: 1px solid rgba(168,85,247,0.18);
+    }
+
+    .voice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .voice-textarea {
+      width: 100%;
+      min-height: 84px;
+      resize: vertical;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .voice-feed {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .voice-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      line-height: 1.45;
+    }
+
+    .voice-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .voice-chip {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .voice-empty {
+      color: var(--muted);
+      font-style: italic;
+      background: white;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .hero, .toolbar-area, .results-panel, .preview-panel .button-row, .footer-actions, .presentation-box { box-shadow: none !important; }
+      button, .status, .presentation-box { display: none !important; }
+      .grid { grid-template-columns: 1fr; }
+      .card { border: 1px solid #ddd; box-shadow: none; }
+    }
+
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: 1fr; }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 14px; }
+      .hero h1 { font-size: 26px; }
+      .toolbar, .voice-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .button-row, .footer-actions { flex-direction: column; }
+      .mood-options { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero" id="pdfArea">
+      <div class="hero-top">
+        <div>
+          <h1>📚 Orari Mësimor Inteligjent</h1>
+          <p>Ky është një aplikacion që ndihmon nxënësit të shohin orarin e javës në një mënyrë më të qartë. Lëndët kanë ngjyra të ndryshme, pushimet duken qartë dhe ka disa mjete të vogla që e bëjnë ditën në shkollë pak më të organizuar.</p>
+        </div>
+        <div class="badge">✨ Mjete të vogla për ditën në shkollë</div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><div class="num" id="statKlasa">9</div><div class="label">Klasa të mbuluara</div></div>
+        <div class="stat"><div class="num" id="statOre">7</div><div class="label">Orë mësimore</div></div>
+        <div class="stat"><div class="num" id="statPushime">2</div><div class="label">Pushime të dallueshme</div></div>
+        <div class="stat"><div class="num" id="statLende">0</div><div class="label">Lëndë aktive në klasë</div></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card toolbar-area">
+        <div class="card-header">Menaxhimi i orarit</div>
+        <div class="card-body">
+          <div class="toolbar">
+            <div class="field">
+              <label for="klasa">Klasa</label>
+              <select id="klasa" onchange="ngarkoKlase()">
+                <option value="kl6">Kl. 6</option>
+                <option value="kl7">Kl. 7</option>
+                <option value="kl8">Kl. 8</option>
+                <option value="kl9">Kl. 9</option>
+                <option value="kl10a">Kl. 10-A</option>
+                <option value="kl10b">Kl. 10-B</option>
+                <option value="kl11">Kl. 11</option>
+                <option value="kl12">Kl. 12</option>
+                <option value="kl12sh">Kl. 12 Shoqërore</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="kerko">Kërko lëndën</label>
+              <input id="kerko" type="text" placeholder="P.sh. Matematikë" onkeydown="if(event.key==='Enter') kerko()" />
+            </div>
+
+            <div class="field">
+              <label for="skenari">Model i gatshëm</label>
+              <select id="skenari" onchange="aplikoModel()">
+                <option value="">Zgjidh një model</option>
+                <option value="real">Orar demonstrues real</option>
+                <option value="stem">Model STEM</option>
+                <option value="social">Model Shoqëror</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Statusi</label>
+              <div id="mesazhi" class="status">Gati për përdorim.</div>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="btn-primary" onclick="ruaj()">💾 Ruaj orarin</button>
+            <button class="btn-secondary" onclick="kerko()">🔍 Kërko</button>
+            <button class="btn-secondary" onclick="pastroKerkimin()">🧹 Pastro kërkimin</button>
+            <button class="btn-warning" onclick="eksportoPDF()">📄 Eksporto në PDF</button>
+            <button class="btn-danger" onclick="fshiOrarin()">🗑️ Fshi orarin</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card preview-panel">
+        <div class="card-header">Veçantitë e projektit</div>
+        <div class="card-body preview-box">
+          <div class="feature-box">
+            <h3>🎨 Kodim me ngjyra</h3>
+            <p>Çdo lëndë ka një ngjyrë të vetën. Kjo e bën orarin më të lehtë për t’u parë shpejt dhe për të kuptuar menjëherë çfarë ore kemi.</p>
+            <div class="legend" id="legend"></div>
+          </div>
+
+          <div class="feature-box">
+            <h3>⏰ Intervale të qarta</h3>
+            <p>Orët kanë intervalet e tyre dhe pushimet janë të ndara qartë. Kështu është më e lehtë të shohësh kur fillon ora tjetër ose kur është pushimi.</p>
+          </div>
+
+          <div class="feature-box">
+            <h3>🧠 Veçoria dalluese</h3>
+            <p>Ky projekt ka edhe një pjesë që quhet <strong>Asistenti i Ditës</strong>. Ai tregon çfarë lëndësh ka klasa atë ditë dhe sugjeron edhe çfarë gjërash duhet të marrësh me vete në çantë.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card">
+      <div class="card-header">Orari javor me intervale dhe pushime</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ora</th>
+              <th>Intervali</th>
+              <th>Hënë</th>
+              <th>Martë</th>
+              <th>Mërkurë</th>
+              <th>Enjte</th>
+              <th>Premte</th>
+            </tr>
+          </thead>
+          <tbody id="orarBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid" style="margin-top:20px;">
+      <section class="card results-panel">
+        <div class="card-header">Rezultatet e kërkimit / kontrollit</div>
+        <div class="card-body">
+          <div id="rezultat" class="results">
+            <div class="empty">Nuk ka ende kërkim.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">Asistenti i Ditës</div>
+        <div class="card-body">
+          <div class="toolbar" style="grid-template-columns: 1fr 1fr; margin-bottom:14px;">
+            <div class="field">
+              <label for="ditaAsistent">Zgjidh ditën</label>
+              <select id="ditaAsistent" onchange="perditesoAsistentinEDites()">
+                <option value="hene">Hënë</option>
+                <option value="marte">Martë</option>
+                <option value="merkure">Mërkurë</option>
+                <option value="enjte">Enjte</option>
+                <option value="premte">Premte</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>&nbsp;</label>
+              <button class="btn-primary" onclick="zgjidhSot()">📍 Vendos ditën e sotme</button>
+            </div>
+          </div>
+
+          <div class="mini-list" id="assistantSummary">
+            <div class="mini-item"><strong>Dita:</strong> —</div>
+            <div class="mini-item"><strong>Lënda e parë:</strong> —</div>
+            <div class="mini-item"><strong>Numri i orëve:</strong> —</div>
+          </div>
+
+          <div class="mood-panel">
+            <div class="mood-title">🌿 Mood Check-in i Ditës</div>
+            <div class="mood-subtitle">Këtu mund të zgjedhësh si po ndihesh sot. Në bazë të kësaj, sistemi jep një sugjerim të vogël për ta kaluar ditën pak më mirë në shkollë.</div>
+            <div class="mood-options">
+              <button class="mood-btn" data-mood="good" onclick="vendosHumorin('good')"><span class="mood-emoji">🙂</span>Mirë</button>
+              <button class="mood-btn" data-mood="neutral" onclick="vendosHumorin('neutral')"><span class="mood-emoji">😐</span>Në rregull</button>
+              <button class="mood-btn" data-mood="tired" onclick="vendosHumorin('tired')"><span class="mood-emoji">😓</span>I lodhur</button>
+              <button class="mood-btn" data-mood="stressed" onclick="vendosHumorin('stressed')"><span class="mood-emoji">😟</span>I stresuar</button>
+            </div>
+            <div id="moodResponse" class="mood-response">
+              <div class="mini-item">Zgjidh një gjendje për të parë sugjerimin e ditës.</div>
+            </div>
+          </div>
+
+          <div class="presentation-box" style="display:block; margin-top:14px;">
+            <h3>🎒 Çfarë duhet të marrësh me vete?</h3>
+            <div id="checklistBox" class="mini-list" style="margin-top:10px;">
+              <div class="mini-item">Lista do të shfaqet këtu.</div>
+            </div>
+          </div>
+
+          <div class="focus-panel">
+            <div class="focus-title">🎯 Focus Mode</div>
+            <div class="focus-text">Kur fillon ora e mësimit mund të aktivizosh Focus Mode. Timeri të ndihmon të qëndrosh i fokusuar deri sa të mbarojë ora.</div>
+            <div class="focus-timer" id="focusTimer">45:00</div>
+            <div class="button-row">
+              <button class="btn-primary" onclick="startFocus()">▶️ Fillo</button>
+              <button class="btn-secondary" onclick="resetFocus()">⏹️ Reset</button>
+            </div>
+            <div id="focusMsg" class="mini-item" style="margin-top:10px;">Fillo Focus Mode kur nis ora e mësimit.</div>
+          </div>
+
+          <div class="voice-panel">
+            <div class="voice-title">💬 Mesazhe për klasën</div>
+            <div class="voice-subtitle">Kjo është një hapësirë ku mund të shkruash një ide, një sugjerim ose diçka që dëshiron ta ndash me klasën. Mesazhi yt shfaqet direkt në panel. (Në këtë version demonstrues mesazhet ruhen vetëm në këtë pajisje.)</div>
+
+            <div class="voice-grid">
+              <div class="field">
+                <label for="voiceType">Lloji i mesazhit</label>
+                <select id="voiceType">
+                  <option value="Ide">Ide</option>
+                  <option value="Sugjerim">Sugjerim</option>
+                  <option value="Ndihmë">Kam nevojë për ndihmë</option>
+                  <option value="Pozitive">Diçka pozitive</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="voiceAudience">Për kë është</label>
+                <select id="voiceAudience">
+                  <option value="Klasa">Për klasën</option>
+                  <option value="Mësuesi">Për mësuesin</option>
+                  <option value="Shkolla">Për shkollën</option>
+                </select>
+              </div>
+            </div>
+
+            <textarea id="voiceMessage" class="voice-textarea" placeholder="Shkruaj një mesazh të shkurtër anonim..."></textarea>
+
+            <div class="button-row" style="margin-top:10px;">
+              <button class="btn-primary" onclick="dergoMesazhKlase()">📨 Dërgo mesazhin</button>
+              <button class="btn-secondary" onclick="pastroMesazhetKlases()">🧹 Pastro panelin</button>
+            </div>
+
+            <div id="voiceFeed" class="voice-feed">
+              <div class="voice-empty">Nuk ka ende mesazhe për këtë klasë.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer-actions">
+      <button class="btn-primary" onclick="mbushDemoDheRuaj()">🚀 Mbush demo dhe ruaj</button>
+      <button class="btn-secondary" onclick="window.print()">🖨️ Printo</button>
+    </div>
+  </div>
+
+  <script>
+    const ditet = ["hene", "marte", "merkure", "enjte", "premte"];
+    const teGjithaKlasat = ["kl6", "kl7", "kl8", "kl9", "kl10a", "kl10b", "kl11", "kl12", "kl12sh"];
+
+    const emratEDiteve = {
+      hene: "Hënë",
+      marte: "Martë",
+      merkure: "Mërkurë",
+      enjte: "Enjte",
+      premte: "Premte"
+    };
+
+    const emratEKlasave = {
+      kl6: "Kl. 6",
+      kl7: "Kl. 7",
+      kl8: "Kl. 8",
+      kl9: "Kl. 9",
+      kl10a: "Kl. 10-A",
+      kl10b: "Kl. 10-B",
+      kl11: "Kl. 11",
+      kl12: "Kl. 12",
+      kl12sh: "Kl. 12 Shoqërore"
+    };
+
+    const struktura = [
+      { type: "lesson", nr: 1, interval: "08:00 - 08:45" },
+      { type: "lesson", nr: 2, interval: "08:50 - 09:35" },
+      { type: "break", text: "☕ Pushim i shkurtër", interval: "09:35 - 09:45" },
+      { type: "lesson", nr: 3, interval: "09:45 - 10:30" },
+      { type: "lesson", nr: 4, interval: "10:35 - 11:20" },
+      { type: "break", text: "🍎 Pushimi i madh", interval: "11:20 - 11:40" },
+      { type: "lesson", nr: 5, interval: "11:40 - 12:25" },
+      { type: "lesson", nr: 6, interval: "12:30 - 13:15" },
+      { type: "lesson", nr: 7, interval: "13:20 - 14:05" }
+    ];
+
+    const colors = {
+      "Matematikë": "#dbeafe",
+      "Gjuhë Shqipe": "#fee2e2",
+      "Gjuhë Angleze": "#dcfce7",
+      "Fizikë": "#ede9fe",
+      "Kimi": "#fef3c7",
+      "Biologji": "#ccfbf1",
+      "Histori": "#fde68a",
+      "Gjeografi": "#fed7aa",
+      "Informatikë": "#bfdbfe",
+      "Edukim Fizik": "#fecdd3",
+      "Art": "#f5d0fe",
+      "Qytetari": "#e5e7eb",
+      "Teknologji": "#c7d2fe",
+      "Muzikë": "#ddd6fe",
+      "Letërsi": "#fecaca",
+      "Filozofi": "#d9f99d",
+      "Ekonomi": "#fde68a",
+      "Sociologji": "#bae6fd"
+    };
+
+    const modele = {
+      real: {
+        hene: ["Matematikë", "Gjuhë Shqipe", "Gjuhë Angleze", "Biologji", "Histori", "Informatikë", "Edukim Fizik"],
+        marte: ["Fizikë", "Matematikë", "Kimi", "Gjuhë Angleze", "Gjeografi", "Art", "Qytetari"],
+        merkure: ["Gjuhë Shqipe", "Matematikë", "Biologji", "Histori", "Informatikë", "Teknologji", "Edukim Fizik"],
+        enjte: ["Kimi", "Gjuhë Angleze", "Matematikë", "Fizikë", "Gjeografi", "Muzikë", "Qytetari"],
+        premte: ["Histori", "Gjuhë Shqipe", "Biologji", "Informatikë", "Art", "Edukim Fizik", "Matematikë"]
+      },
+      stem: {
+        hene: ["Matematikë", "Fizikë", "Informatikë", "Kimi", "Biologji", "Teknologji", "Gjuhë Angleze"],
+        marte: ["Matematikë", "Informatikë", "Fizikë", "Gjuhë Shqipe", "Kimi", "Biologji", "Edukim Fizik"],
+        merkure: ["Informatikë", "Matematikë", "Teknologji", "Fizikë", "Gjuhë Angleze", "Kimi", "Art"],
+        enjte: ["Biologji", "Matematikë", "Fizikë", "Informatikë", "Gjuhë Shqipe", "Qytetari", "Edukim Fizik"],
+        premte: ["Kimi", "Biologji", "Matematikë", "Teknologji", "Informatikë", "Gjuhë Angleze", "Histori"]
+      },
+      social: {
+        hene: ["Gjuhë Shqipe", "Letërsi", "Histori", "Gjeografi", "Gjuhë Angleze", "Sociologji", "Art"],
+        marte: ["Filozofi", "Gjuhë Shqipe", "Histori", "Ekonomi", "Qytetari", "Muzikë", "Edukim Fizik"],
+        merkure: ["Letërsi", "Gjuhë Angleze", "Histori", "Gjeografi", "Filozofi", "Art", "Qytetari"],
+        enjte: ["Ekonomi", "Gjuhë Shqipe", "Sociologji", "Histori", "Gjuhë Angleze", "Muzikë", "Edukim Fizik"],
+        premte: ["Gjeografi", "Letërsi", "Filozofi", "Qytetari", "Art", "Gjuhë Shqipe", "Histori"]
+      }
+    };
+
+    function merrKlasen() {
+      return document.getElementById("klasa").value;
+    }
+
+    function keyForDay(dita) {
+      return `${merrKlasen()}_${dita}`;
+    }
+
+    function getInputId(dita, nr) {
+      return `${dita}${nr}`;
+    }
+
+    function shfaqMesazh(text, isError = false) {
+      const el = document.getElementById("mesazhi");
+      el.textContent = text;
+      el.style.color = isError ? "#dc2626" : "#16a34a";
+    }
+
+    function subjectColor(subject) {
+      return colors[subject] || "#f8fafc";
+    }
+
+    function normalizoLenden(text) {
+      const parsed = parseLendaMesuesi(text);
+      return parsed ? parsed.lenda : (text || "").trim();
+    }
+
+    function krijoTabelen() {
+      const tbody = document.getElementById("orarBody");
+      tbody.innerHTML = "";
+
+      for (const item of struktura) {
+        const tr = document.createElement("tr");
+
+        if (item.type === "break") {
+          tr.innerHTML = `
+            <td class="ora-col">—</td>
+            <td class="interval-col">${item.interval}</td>
+            <td class="break-cell" colspan="5">${item.text}</td>
+          `;
+        } else {
+          let row = `
+            <td class="ora-col">${item.nr}</td>
+            <td class="interval-col">${item.interval}</td>
+          `;
+
+          for (const dite of ditet) {
+            row += `
+              <td>
+                <input class="table-input" id="${getInputId(dite, item.nr)}" placeholder="P.sh. Gjuhë Shqipe (Arta Hoxha)" />
+              </td>
+            `;
+          }
+
+          tr.innerHTML = row;
+        }
+
+        tbody.appendChild(tr);
+      }
+    }
+
+    function aplikoNgjyra() {
+      document.querySelectorAll('.table-input').forEach(input => {
+        const value = input.value.trim();
+        const lenda = normalizoLenden(value);
+        input.style.background = lenda ? subjectColor(lenda) : "transparent";
+        input.style.borderColor = value ? "rgba(0,0,0,0.05)" : "transparent";
+      });
+      perditesoStatistika();
+    }
+
+    function merrTeDhenaNgaTabela() {
+      const data = {};
+      const lessonRows = struktura.filter(x => x.type === 'lesson');
+      for (const dite of ditet) {
+        data[dite] = [];
+        lessonRows.forEach(item => {
+          data[dite].push(document.getElementById(getInputId(dite, item.nr)).value.trim());
+        });
+      }
+      return data;
+    }
+
+    function merrTeDhenatEClass(klasa) {
+      const data = {};
+      for (const dite of ditet) {
+        data[dite] = JSON.parse(localStorage.getItem(`${klasa}_${dite}`)) || [];
+      }
+      return data;
+    }
+
+    function parseLendaMesuesi(entry) {
+      const text = (entry || '').trim();
+      const lastOpen = text.lastIndexOf('(');
+      const lastClose = text.lastIndexOf(')');
+
+      if (lastOpen === -1 || lastClose === -1 || lastClose < lastOpen) {
+        return null;
+      }
+
+      const lenda = text.slice(0, lastOpen).trim();
+      const mesuesi = text.slice(lastOpen + 1, lastClose).trim();
+
+      if (!lenda || !mesuesi) return null;
+      return { lenda, mesuesi };
+    }
+
+    function ruajKlaseAktualeNeBackground() {
+      const lessonRows = struktura.filter(x => x.type === 'lesson');
+      for (const dite of ditet) {
+        const data = [];
+        lessonRows.forEach(item => {
+          data.push(document.getElementById(getInputId(dite, item.nr)).value.trim());
+        });
+        localStorage.setItem(keyForDay(dite), JSON.stringify(data));
+      }
+    }
+
+    function kontrolloKonfliktetMesuesve() {
+      const currentClass = merrKlasen();
+      const teGjitha = {};
+      const lessonRows = struktura.filter(x => x.type === 'lesson');
+      const konflikte = [];
+
+      for (const klasa of teGjithaKlasat) {
+        teGjitha[klasa] = klasa === currentClass ? merrTeDhenaNgaTabela() : merrTeDhenatEClass(klasa);
+      }
+
+      for (const dite of ditet) {
+        lessonRows.forEach((item, index) => {
+          const perdorimeMesuesi = {};
+
+          for (const klasa of teGjithaKlasat) {
+            const value = teGjitha[klasa][dite]?.[index]?.trim() || "";
+            const parsed = parseLendaMesuesi(value);
+            if (!parsed) continue;
+
+            const keyMesuesi = parsed.mesuesi.toLowerCase();
+            if (!perdorimeMesuesi[keyMesuesi]) perdorimeMesuesi[keyMesuesi] = [];
+
+            perdorimeMesuesi[keyMesuesi].push({
+              klasa,
+              lenda: parsed.lenda,
+              mesuesi: parsed.mesuesi,
+              ora: item.nr,
+              dita: emratEDiteve[dite]
+            });
+          }
+
+          Object.values(perdorimeMesuesi).forEach(group => {
+            if (group.length > 1) konflikte.push(group);
+          });
+        });
+      }
+
+      return konflikte;
+    }
+
+    function shfaqKonfliktetMesuesve(konflikte) {
+      const rezultat = document.getElementById('rezultat');
+
+      rezultat.innerHTML = konflikte.map(group => {
+        const info = group[0];
+        const klasat = group.map(x => `${emratEKlasave[x.klasa]} — ${x.lenda}`).join('<br>');
+        return `
+          <div class="result-item" style="border-color:#fecaca;background:#fef2f2;">
+            <strong>⚠️ Përplasje mësuesi</strong><br>
+            👤 ${info.mesuesi}<br>
+            📅 ${info.dita} • ⏰ Ora ${info.ora}<br>
+            🏫 ${klasat}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function kontrolloLiveKonfliktet() {
+      const konflikte = kontrolloKonfliktetMesuesve();
+      if (konflikte.length > 0) {
+        shfaqKonfliktetMesuesve(konflikte);
+        shfaqMesazh("⚠️ Ka përplasje mësuesish në orar.", true);
+      }
+    }
+
+    function ruaj() {
+      ruajKlaseAktualeNeBackground();
+      const konflikte = kontrolloKonfliktetMesuesve();
+
+      if (konflikte.length > 0) {
+        shfaqKonfliktetMesuesve(konflikte);
+        shfaqMesazh("❌ Ka përplasje mësuesish. Ndrysho orarin dhe provo përsëri.", true);
+        return;
+      }
+
+      document.getElementById("rezultat").innerHTML = '<div class="empty">Nuk ka përplasje mësuesish në këtë orar.</div>';
+      shfaqMesazh("✅ Orari u ruajt me sukses.");
+    }
+
+    function ngarkoKlase() {
+      const lessonRows = struktura.filter(x => x.type === 'lesson');
+      for (const dite of ditet) {
+        const data = JSON.parse(localStorage.getItem(keyForDay(dite))) || [];
+        lessonRows.forEach((item, index) => {
+          document.getElementById(getInputId(dite, item.nr)).value = data[index] || "";
+        });
+      }
+
+      document.getElementById("rezultat").innerHTML = '<div class="empty">Nuk ka ende kërkim.</div>';
+      document.getElementById("kerko").value = "";
+      aplikoNgjyra();
+      perditesoAsistentinEDites();
+      renderoMesazhetKlases();
+      kontrolloLiveKonfliktet();
+      shfaqMesazh(`📘 U ngarkua orari për ${document.getElementById("klasa").selectedOptions[0].text}.`);
+    }
+
+    function pastroKerkimin() {
+      document.getElementById("kerko").value = "";
+      document.getElementById("rezultat").innerHTML = '<div class="empty">Kërkimi u pastrua.</div>';
+      shfaqMesazh("🧹 Kërkimi u pastrua.");
+    }
+
+    function kerko() {
+      const fjala = document.getElementById("kerko").value.toLowerCase().trim();
+      const rezultat = document.getElementById("rezultat");
+
+      if (!fjala) {
+        rezultat.innerHTML = '<div class="empty">Shkruaj një lëndë për të kërkuar.</div>';
+        shfaqMesazh("⚠️ Shkruaj diçka për të kërkuar.", true);
+        return;
+      }
+
+      const matches = [];
+      for (const dite of ditet) {
+        const data = JSON.parse(localStorage.getItem(keyForDay(dite))) || [];
+        for (let i = 0; i < data.length; i++) {
+          if (data[i] && data[i].toLowerCase().includes(fjala)) {
+            matches.push({ dita: emratEDiteve[dite], ora: i + 1, lenda: data[i] });
+          }
+        }
+      }
+
+      if (matches.length === 0) {
+        rezultat.innerHTML = '<div class="empty">❌ Nuk u gjet asnjë rezultat.</div>';
+        shfaqMesazh("Nuk u gjet asnjë përputhje.", true);
+        return;
+      }
+
+      rezultat.innerHTML = matches.map(item => `
+        <div class="result-item" style="background:${subjectColor(normalizoLenden(item.lenda))};">
+          <strong>📅 ${item.dita}</strong><br>
+          ⏰ Ora: ${item.ora}<br>
+          📚 ${item.lenda}
+        </div>
+      `).join("");
+
+      shfaqMesazh(`🔎 U gjetën ${matches.length} rezultat(e).`);
+    }
+
+    function fshiOrarin() {
+      const konfirmim = confirm("A je i sigurt që dëshiron ta fshish orarin e kësaj klase?");
+      if (!konfirmim) return;
+
+      for (const dite of ditet) {
+        localStorage.removeItem(keyForDay(dite));
+      }
+      ngarkoKlase();
+      shfaqMesazh("🗑️ Orari i klasës u fshi.");
+    }
+
+    function aplikoModel() {
+      const model = document.getElementById("skenari").value;
+      if (!model || !modele[model]) return;
+
+      const data = modele[model];
+      const lessonRows = struktura.filter(x => x.type === 'lesson');
+
+      for (const dite of ditet) {
+        const subjects = data[dite] || [];
+        lessonRows.forEach((item, index) => {
+          document.getElementById(getInputId(dite, item.nr)).value = subjects[index] || "";
+        });
+      }
+      aplikoNgjyra();
+      shfaqMesazh("✨ U aplikua modeli i gatshëm. Ruaje që të mbetet.");
+    }
+
+    function mbushDemoDheRuaj() {
+      document.getElementById('skenari').value = 'real';
+      aplikoModel();
+      ruaj();
+    }
+
+    function perditesoStatistika() {
+      const allValues = [];
+      document.querySelectorAll('.table-input').forEach(input => {
+        const v = normalizoLenden(input.value.trim());
+        if (v) allValues.push(v);
+      });
+      const unique = [...new Set(allValues)];
+      document.getElementById('statLende').textContent = unique.length;
+    }
+
+    function krijoLegjenden() {
+      const legend = document.getElementById('legend');
+      legend.innerHTML = '';
+      Object.entries(colors).slice(0, 8).forEach(([subject, color]) => {
+        const div = document.createElement('div');
+        div.className = 'legend-item';
+        div.innerHTML = `<span class="legend-color" style="background:${color}"></span>${subject}`;
+        legend.appendChild(div);
+      });
+    }
+
+    function eksportoPDF() {
+      ruaj();
+      if (document.getElementById('mesazhi').style.color !== 'rgb(220, 38, 38)') {
+        window.print();
+        shfaqMesazh("📄 U hap dritarja për eksport/printim në PDF.");
+      }
+    }
+
+    function merrLendetPerDiten(dita) {
+      const data = JSON.parse(localStorage.getItem(keyForDay(dita))) || [];
+      return data.filter(item => item && item.trim() !== "").map(item => normalizoLenden(item));
+    }
+
+    function krijoChecklist(lendet) {
+      const baze = ["Fletore", "Stilolaps", "Shishe uji"];
+      const extra = [];
+
+      if (lendet.includes("Matematikë") || lendet.includes("Fizikë") || lendet.includes("Kimi")) extra.push("Llogaritëse / vizore");
+      if (lendet.includes("Art")) extra.push("Materiale për vizatim");
+      if (lendet.includes("Edukim Fizik")) extra.push("Veshje sportive");
+      if (lendet.includes("Informatikë")) extra.push("Detyrat / materiali digjital");
+      if (lendet.includes("Muzikë")) extra.push("Fletore muzike");
+
+      return [...new Set([...baze, ...lendet.map(l => `Libri / fletorja e ${l}`), ...extra])];
+    }
+
+    function perditesoAsistentinEDites() {
+      const dita = document.getElementById('ditaAsistent').value;
+      const lendet = merrLendetPerDiten(dita);
+      const summary = document.getElementById('assistantSummary');
+      const checklistBox = document.getElementById('checklistBox');
+
+      const lendaPare = lendet[0] || 'Nuk ka orë të ruajtura';
+      summary.innerHTML = `
+        <div class="mini-item"><strong>Dita:</strong> ${emratEDiteve[dita]}</div>
+        <div class="mini-item"><strong>Lënda e parë:</strong> ${lendaPare}</div>
+        <div class="mini-item"><strong>Numri i orëve:</strong> ${lendet.length}</div>
+      `;
+
+      if (lendet.length === 0) {
+        checklistBox.innerHTML = '<div class="mini-item">Ruaj fillimisht orarin e kësaj klase që asistenti të gjenerojë listën automatike.</div>';
+        shfaqHumorinRuajtur();
+        return;
+      }
+
+      const lista = krijoChecklist(lendet);
+      checklistBox.innerHTML = lista.map(item => `<div class="mini-item">✅ ${item}</div>`).join('');
+      shfaqHumorinRuajtur();
+    }
+
+    function zgjidhSot() {
+      const ditaJava = new Date().getDay();
+      const mapa = { 1: 'hene', 2: 'marte', 3: 'merkure', 4: 'enjte', 5: 'premte' };
+      const dita = mapa[ditaJava] || 'hene';
+      document.getElementById('ditaAsistent').value = dita;
+      perditesoAsistentinEDites();
+      shfaqMesazh('📍 U përditësua asistenti sipas ditës së zgjedhur.');
+    }
+
+    function keyHumori() {
+      return `${merrKlasen()}_mood_${document.getElementById('ditaAsistent').value}`;
+    }
+
+    function keyMesazheKlase() {
+      return `${merrKlasen()}_voice_wall`;
+    }
+
+    function gjejNivelinENgarkeses(lendet) {
+      const teRenda = ['Matematikë', 'Fizikë', 'Kimi', 'Biologji', 'Informatikë'];
+      const teLehta = ['Art', 'Muzikë', 'Edukim Fizik', 'Qytetari'];
+      let pike = 0;
+      lendet.forEach(lenda => {
+        if (teRenda.includes(lenda)) pike += 2;
+        else if (teLehta.includes(lenda)) pike += 1;
+        else pike += 1.5;
+      });
+      if (pike >= 11) return 'e lartë';
+      if (pike >= 8) return 'mesatare';
+      return 'e ulët';
+    }
+
+    function sugjerimPerHumorin(mood, lendet) {
+      const ngarkesa = gjejNivelinENgarkeses(lendet);
+      const harta = {
+        good: {
+          titull: '🌟 Po e nis ditën mirë',
+          tekst: `Ke një energji të mirë sot. Meqë ngarkesa e ditës është ${ngarkesa}, ruaje ritmin, pi ujë dhe planifiko pushimet e vogla.`
+        },
+        neutral: {
+          titull: '🌤️ Një fillim i qetë',
+          tekst: `Je në një gjendje neutrale. Me një ditë me ngarkesë ${ngarkesa}, ndihmon shumë të organizosh orën e parë dhe të mos e mbushësh veten me stres.`
+        },
+        tired: {
+          titull: '💤 Sot je pak i lodhur',
+          tekst: `Meqë sot ndihesh i lodhur dhe dita ka ngarkesë ${ngarkesa}, përpiqu të flesh më herët, të hash diçka të lehtë dhe të përdorësh pushimin e madh për të marrë frymë pak.`
+        },
+        stressed: {
+          titull: '🫶 Kujdes për veten sot',
+          tekst: `Nëse ndihesh i stresuar dhe ngarkesa është ${ngarkesa}, provo 3 frymëmarrje të thella, organizo vetëm gjënë më të afërt që ke për të bërë dhe kërko mbështetje kur të duhet.`
+        }
+      };
+      return harta[mood];
+    }
+
+    function shfaqHumorinRuajtur() {
+      const mood = localStorage.getItem(keyHumori());
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mood === mood);
+      });
+
+      const lendet = merrLendetPerDiten(document.getElementById('ditaAsistent').value);
+      const moodResponse = document.getElementById('moodResponse');
+
+      if (!mood) {
+        moodResponse.innerHTML = '<div class="mini-item">Zgjidh një gjendje për të parë sugjerimin e ditës.</div>';
+        return;
+      }
+
+      const sugjerim = sugjerimPerHumorin(mood, lendet);
+      moodResponse.innerHTML = `
+        <div class="mini-item"><strong>${sugjerim.titull}</strong></div>
+        <div class="mini-item">${sugjerim.tekst}</div>
+      `;
+    }
+
+    function vendosHumorin(mood) {
+      localStorage.setItem(keyHumori(), mood);
+      shfaqHumorinRuajtur();
+      shfaqMesazh('🌿 U ruajt gjendja e ditës dhe u gjenerua sugjerimi i mirëqenies.');
+    }
+
+    function merrMesazhetKlases() {
+      return JSON.parse(localStorage.getItem(keyMesazheKlase())) || [];
+    }
+
+    function formatoKohen(iso) {
+      const data = new Date(iso);
+      return data.toLocaleString('sq-AL', {
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function renderoMesazhetKlases() {
+      const feed = document.getElementById('voiceFeed');
+      const messages = merrMesazhetKlases().slice().reverse();
+
+      if (messages.length === 0) {
+        feed.innerHTML = '<div class="voice-empty">Nuk ka ende mesazhe për këtë klasë.</div>';
+        return;
+      }
+
+      feed.innerHTML = messages.map(item => `
+        <div class="voice-item">
+          <div class="voice-meta">
+            <span class="voice-chip">${item.type}</span>
+            <span>${item.audience} • ${formatoKohen(item.time)}</span>
+          </div>
+          <div>${item.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function dergoMesazhKlase() {
+      const text = document.getElementById('voiceMessage').value.trim();
+      const type = document.getElementById('voiceType').value;
+      const audience = document.getElementById('voiceAudience').value;
+
+      if (!text) {
+        shfaqMesazh('⚠️ Shkruaj një mesazh para se ta dërgosh.', true);
+        return;
+      }
+
+      const messages = merrMesazhetKlases();
+      messages.push({ type, audience, text, time: new Date().toISOString() });
+      localStorage.setItem(keyMesazheKlase(), JSON.stringify(messages.slice(-20)));
+      document.getElementById('voiceMessage').value = '';
+      renderoMesazhetKlases();
+      shfaqMesazh('💬 Mesazhi u shtua te paneli i klasës.');
+    }
+
+    function pastroMesazhetKlases() {
+      const konfirmim = confirm('A dëshiron t’i fshish të gjitha mesazhet e kësaj klase?');
+      if (!konfirmim) return;
+      localStorage.removeItem(keyMesazheKlase());
+      renderoMesazhetKlases();
+      shfaqMesazh('🧹 Mesazhet e klasës u pastruan.');
+    }
+
+    let focusInterval = null;
+    let focusSeconds = 45 * 60;
+
+    function updateFocusDisplay() {
+      const m = Math.floor(focusSeconds / 60).toString().padStart(2, '0');
+      const s = (focusSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('focusTimer').textContent = `${m}:${s}`;
+    }
+
+    function startFocus() {
+      if (focusInterval) return;
+      document.getElementById('focusMsg').textContent = 'Po punon... përpiqu të fokusohesh vetëm te mësimi.';
+      focusInterval = setInterval(() => {
+        focusSeconds -= 1;
+        updateFocusDisplay();
+        if (focusSeconds <= 0) {
+          clearInterval(focusInterval);
+          focusInterval = null;
+          document.getElementById('focusMsg').textContent = 'Pushim! Merr frymë pak dhe shtrihu.';
+        }
+      }, 1000);
+    }
+
+    function resetFocus() {
+      clearInterval(focusInterval);
+      focusInterval = null;
+      focusSeconds = 45 * 60;
+      updateFocusDisplay();
+      document.getElementById('focusMsg').textContent = 'Timer u rivendos.';
+    }
+
+    krijoTabelen();
+    krijoLegjenden();
+    ngarkoKlase();
+    zgjidhSot();
+    updateFocusDisplay();
+
+    window.addEventListener('storage', function(e) {
+      if (e.key === keyMesazheKlase()) renderoMesazhetKlases();
+    });
+
+    document.addEventListener('input', function(e) {
+      if (e.target.classList.contains('table-input')) {
+        aplikoNgjyra();
+        perditesoAsistentinEDites();
+        ruajKlaseAktualeNeBackground();
+        kontrolloLiveKonfliktet();
+      }
+    });
+  </script>
+</body>
+</html>
